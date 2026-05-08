@@ -1,0 +1,86 @@
+export const projects = [
+  {
+    id: "demokin",
+    index: "01",
+    title: "Demokin",
+    tagline: "What will you demo?",
+    description:
+      "Describe your product, get a cinematic animated demo — no video editing needed.",
+    role: "Design + Product",
+    year: "2025",
+    image: "/images/demokin.png",
+    href: "https://demokiln.vercel.app",
+  },
+  {
+    id: "agreeguard",
+    index: "02",
+    title: "AgreeGuard",
+    tagline: "Know what you're agreeing to.",
+    description:
+      "AI reads the fine print before you click I Agree. Browser-native, instant.",
+    role: "Product + Engineering",
+    year: "2025",
+    image: "/images/agreeguard.png",
+    href: "https://agreeguard.app",
+  },
+  {
+    id: "filture",
+    index: "03",
+    title: "Filture",
+    tagline: "The last form tool you'll actually open.",
+    description:
+      "Intelligent forms in seconds. Just describe it — exports straight to Google Forms.",
+    role: "Design + Engineering",
+    year: "2025",
+    image: "/images/filture.png",
+    href: "https://fillture.io",
+  },
+  {
+    id: "slideclay",
+    index: "04",
+    title: "SlideClay",
+    tagline: "What are you presenting?",
+    description:
+      "AI researches, designs, and builds your deck in seconds — with adaptive layouts.",
+    role: "Design + Engineering",
+    year: "2024",
+    image: "/images/slideclay.png",
+    href: "https://slideclay.vercel.app",
+  },
+  {
+    id: "tasknotch",
+    index: "05",
+    title: "TaskNotch",
+    tagline: "Your productivity partner.",
+    description:
+      "Connects to Google Workspace and automates email, scheduling, docs and more.",
+    role: "Product + Engineering",
+    year: "2024",
+    image: "/images/tasknotch.png",
+    href: "https://tasknotch.app",
+  },
+  {
+    id: "envoise",
+    index: "06",
+    title: "Envoise",
+    tagline: "Invoicing made simple.",
+    description:
+      "Create professional invoices in seconds. No complexity, no clutter — just clean, beautiful invoices.",
+    role: "Design + Engineering",
+    year: "2024",
+    image: "/images/envoise.png",
+    href: "https://envoise.vercel.app",
+  },
+  {
+    id: "suntrigo",
+    index: "07",
+    title: "Suntrigo Technologies",
+    tagline: "Solar, batteries, power stations.",
+    description:
+      "Storefront and catalog for a clean-energy distributor — inverters, panels, IPS, batteries.",
+    role: "Design + Engineering",
+    year: "2024",
+    image: "/images/suntrigo.png",
+    href: "https://www.suntrigo.com",
+  },
+];
