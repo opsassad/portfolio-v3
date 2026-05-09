@@ -43,6 +43,7 @@ export default function ProjectsIntro({ count = 7 }) {
   return (
     <section
       ref={sectionRef}
+      id="work"
       style={{
         minHeight: "55vh",
         display: "flex",
@@ -50,6 +51,7 @@ export default function ProjectsIntro({ count = 7 }) {
         justifyContent: "center",
         padding: "clamp(48px, 6vh, 96px) 6px",
         gap: "clamp(20px, 3vh, 40px)",
+        scrollMarginTop: "78px",
       }}
     >
       <h2

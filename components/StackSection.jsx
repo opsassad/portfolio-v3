@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import StackCardCanvas from "./StackCardCanvas";
+import { useIsMobile } from "@/lib/useViewport";
 
 const CARDS = [
   {
@@ -49,6 +50,7 @@ export default function StackSection() {
   const headRef = useRef(null);
   const titleRef = useRef(null);
   const cardsRef = useRef([]);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -92,6 +94,7 @@ export default function StackSection() {
   return (
     <section
       ref={sectionRef}
+      id="about"
       style={{
         minHeight: "calc(100vh - 96px)",
         display: "flex",
@@ -124,13 +127,13 @@ export default function StackSection() {
         </span>
       </h2>
 
-      {/* Three cards */}
+      {/* Three cards — stack vertically on mobile so each card stays legible */}
       <div
         style={{
           flex: 1,
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 18,
+          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+          gap: isMobile ? 14 : 18,
           minHeight: 0,
         }}
       >
@@ -149,7 +152,7 @@ export default function StackSection() {
               flexDirection: "column",
               gap: 16,
               willChange: "transform, opacity, filter",
-              minHeight: 480,
+              minHeight: isMobile ? 380 : 480,
             }}
           >
             {/* WebGL canvas */}

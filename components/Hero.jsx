@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import RainbowVeil from "./RainbowVeil";
 import HeroArtifact from "./HeroArtifact";
+import { smoothAnchor } from "@/lib/scroll";
+import { useIsMobile } from "@/lib/useViewport";
 
 const TZ = "Asia/Dhaka";
 const CITY = "DHAKA";
@@ -37,6 +39,7 @@ export default function Hero() {
   const ctaRef = useRef(null);
   const subRef = useRef(null);
   const artifactRef = useRef(null);
+  const isMobile = useIsMobile();
 
   const [now, setNow] = useState(null);
 
@@ -132,26 +135,8 @@ export default function Hero() {
       >
         <RainbowVeil ref={veilRef} radius={28} />
 
-        {/* Hero artifact — topographic contour lines.
-            Sized larger than its visible frame so lines bleed off all edges,
-            and pushed into the top-right with overflow visible. */}
-        <div
-          ref={artifactRef}
-          aria-hidden
-          style={{
-            position: "absolute",
-            top: "clamp(40px, 5vh, 80px)",
-            right: "clamp(-40px, -3vw, -80px)",
-            width: "clamp(380px, 44vw, 720px)",
-            height: "clamp(260px, 32vw, 440px)",
-            pointerEvents: "none",
-            opacity: 0,
-            zIndex: 2,
-            overflow: "visible",
-          }}
-        >
-          <HeroArtifact color="#0e0e0c" />
-        </div>
+        {/* (artifact moved into the inner content flex below so it can be
+            inline on mobile and absolute on desktop with the same ref) */}
 
         <div
           style={{
@@ -201,6 +186,40 @@ export default function Hero() {
             >
               {date || " "}
             </span>
+          </div>
+
+          {/* Topographic contour artifact.
+              Mobile: inline in the flex flow — sits between top labels and
+              the headline, filling the empty middle of the card.
+              Desktop: absolute-positioned in the upper-right corner. */}
+          <div
+            ref={artifactRef}
+            aria-hidden
+            style={
+              isMobile
+                ? {
+                    position: "relative",
+                    width: "100%",
+                    height: "clamp(280px, 44vh, 460px)",
+                    pointerEvents: "none",
+                    opacity: 0,
+                    flex: "0 0 auto",
+                    overflow: "visible",
+                  }
+                : {
+                    position: "absolute",
+                    top: "clamp(40px, 5vh, 80px)",
+                    right: "clamp(-40px, -3vw, -80px)",
+                    width: "clamp(380px, 44vw, 720px)",
+                    height: "clamp(260px, 32vw, 440px)",
+                    pointerEvents: "none",
+                    opacity: 0,
+                    zIndex: 2,
+                    overflow: "visible",
+                  }
+            }
+          >
+            <HeroArtifact color="#0e0e0c" />
           </div>
 
           <div>
@@ -260,6 +279,10 @@ export default function Hero() {
               <a
                 ref={ctaRef}
                 href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  smoothAnchor("#work");
+                }}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

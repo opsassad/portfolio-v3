@@ -10,6 +10,7 @@ import Hero from "@/components/Hero";
 import StackSection from "@/components/StackSection";
 import ProjectsIntro from "@/components/ProjectsIntro";
 import ProjectSection from "@/components/ProjectSection";
+import TechStack from "@/components/TechStack";
 import Footer from "@/components/Footer";
 import { projects } from "@/data/projects";
 
@@ -45,6 +46,7 @@ export default function Page() {
       >
         <Hero />
         <StackSection />
+        <TechStack />
         <ProjectsIntro count={projects.length} />
 
         <div

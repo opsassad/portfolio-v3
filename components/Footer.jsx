@@ -8,6 +8,7 @@ import RainbowVeil from "./RainbowVeil";
 const EMAIL = "hello@thisisassad.com";
 const LINKEDIN = "https://www.linkedin.com/in/thisisassad";
 const GITHUB = "https://github.com/opsassad";
+const DISCORD = "https://discord.gg/r52Ync7x";
 
 export default function Footer() {
   const sectionRef = useRef(null);
@@ -103,11 +104,13 @@ export default function Footer() {
   return (
     <section
       ref={sectionRef}
+      id="contact"
       style={{
         minHeight: "calc(100vh - 96px)",
         display: "flex",
         flexDirection: "column",
         marginTop: "clamp(56px, 8vh, 140px)",
+        scrollMarginTop: "78px",
       }}
     >
       <div
@@ -137,7 +140,7 @@ export default function Footer() {
             alignSelf: "flex-end",
           }}
         >
-          2025
+          2026
         </span>
 
         <div>
@@ -227,18 +230,21 @@ export default function Footer() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 18,
+                  gap: 14,
                   paddingLeft: 4,
                   fontSize: 12,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
                   color: "rgba(243,242,237,0.55)",
                   fontWeight: 500,
+                  flexWrap: "wrap",
                 }}
               >
                 <SocialLink label="LinkedIn" handle="thisisassad" href={LINKEDIN} />
                 <span style={{ opacity: 0.4 }}>·</span>
                 <SocialLink label="GitHub" handle="opsassad" href={GITHUB} />
+                <span style={{ opacity: 0.4 }}>·</span>
+                <SocialLink label="Discord" handle="invite" href={DISCORD} />
               </div>
             </div>
 
@@ -271,7 +277,7 @@ export default function Footer() {
           }}
         >
           <span>One pair of hands</span>
-          <span>© 2025</span>
+          <span>© 2026</span>
         </div>
       </div>
     </section>

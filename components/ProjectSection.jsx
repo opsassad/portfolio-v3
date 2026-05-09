@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RainbowVeil from "./RainbowVeil";
+import { useIsMobile } from "@/lib/useViewport";
 
 export default function ProjectSection({ project, layout = "image-right" }) {
   const sectionRef = useRef(null);
@@ -15,6 +16,7 @@ export default function ProjectSection({ project, layout = "image-right" }) {
   const titleRef = useRef(null);
   const taglineRef = useRef(null);
   const metaRef = useRef(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -104,16 +106,40 @@ export default function ProjectSection({ project, layout = "image-right" }) {
           border: "1px solid var(--card-border)",
           overflow: "hidden",
           display: "grid",
-          gridTemplateColumns: imageOnRight
-            ? "minmax(280px, 1fr) 2.4fr"
-            : "2.4fr minmax(280px, 1fr)",
+          // Mobile: image on top, sidebar below — single column.
+          // Desktop: alternate side-by-side layouts.
+          gridTemplateColumns: isMobile
+            ? "1fr"
+            : imageOnRight
+              ? "minmax(280px, 1fr) 2.4fr"
+              : "2.4fr minmax(280px, 1fr)",
+          gridTemplateRows: isMobile ? "minmax(220px, 1fr) auto" : "auto",
           position: "relative",
           isolation: "isolate",
           willChange: "transform, opacity, filter",
         }}
       >
         <RainbowVeil ref={veilRef} radius={28} />
-        {imageOnRight ? (
+        {isMobile ? (
+          // Mobile: image always on top, sidebar always below
+          <>
+            <ImagePanel
+              project={project}
+              imageWrapRef={imageWrapRef}
+              imageRef={imageRef}
+              isMobile
+            />
+            <Sidebar
+              project={project}
+              indexRef={indexRef}
+              titleRef={titleRef}
+              taglineRef={taglineRef}
+              metaRef={metaRef}
+              position="bottom"
+              isMobile
+            />
+          </>
+        ) : imageOnRight ? (
           <>
             <Sidebar
               project={project}
@@ -151,17 +177,21 @@ export default function ProjectSection({ project, layout = "image-right" }) {
   );
 }
 
-function Sidebar({ project, indexRef, titleRef, taglineRef, metaRef, position }) {
+function Sidebar({ project, indexRef, titleRef, taglineRef, metaRef, position, isMobile }) {
   return (
     <aside
       style={{
         background: "#f7f6f1",
+        // Border lives on the side that touches the image. On mobile, image
+        // sits on top so the border is on top.
         borderRight: position === "left" ? "1px solid var(--card-border)" : "none",
         borderLeft: position === "right" ? "1px solid var(--card-border)" : "none",
-        padding: "clamp(24px, 3vw, 40px)",
+        borderTop: position === "bottom" ? "1px solid var(--card-border)" : "none",
+        padding: isMobile ? "clamp(20px, 5vw, 32px)" : "clamp(24px, 3vw, 40px)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
+        gap: isMobile ? 18 : 0,
         minHeight: 0,
       }}
     >
@@ -274,14 +304,14 @@ function Row({ k, v }) {
   );
 }
 
-function ImagePanel({ project, imageWrapRef, imageRef }) {
+function ImagePanel({ project, imageWrapRef, imageRef, isMobile }) {
   return (
     <div
       style={{
-        padding: "clamp(20px, 2.4vw, 32px)",
+        padding: isMobile ? "16px" : "clamp(20px, 2.4vw, 32px)",
         display: "flex",
         alignItems: "stretch",
-        minHeight: 0,
+        minHeight: isMobile ? 220 : 0,
       }}
     >
       <div

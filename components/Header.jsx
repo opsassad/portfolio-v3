@@ -28,6 +28,9 @@ export default function Header({ onMenuClick }) {
         alignItems: "center",
         justifyContent: "space-between",
         pointerEvents: "none",
+        // Pixel-blend with whatever's underneath. White inks below get
+        // inverted to black on light pages, stay white on dark cards.
+        mixBlendMode: "difference",
       }}
     >
       <a
@@ -59,7 +62,9 @@ export default function Header({ onMenuClick }) {
           style={{
             fontSize: 13,
             fontWeight: 400,
-            color: "var(--ink)",
+            // White on the difference layer → reads as dark on light bgs,
+            // light on dark bgs. Auto-inverts as content scrolls behind.
+            color: "#ffffff",
             letterSpacing: "-0.01em",
           }}
         >
@@ -73,30 +78,35 @@ export default function Header({ onMenuClick }) {
 
 function Mark() {
   return (
-    <span
-      aria-label="thisisassad"
+    <img
+      src="/portfolio-logo.svg"
+      alt="thisisassad"
+      width="34"
+      height="34"
       style={{
-        display: "inline-block",
-        fontSize: 14,
-        fontWeight: 600,
-        color: "var(--ink)",
-        letterSpacing: "-0.03em",
-        lineHeight: 1,
+        display: "block",
+        width: 34,
+        height: 34,
         userSelect: "none",
-        fontVariantLigatures: "none",
+        // Pre-invert the logo's source pixels so the header's
+        // mix-blend-mode: difference re-inverts them back to the right look:
+        //   - on light page bg → dark square with light text (normal look)
+        //   - on dark cards   → light square with dark text  (inverted look)
+        filter: "invert(1)",
       }}
-    >
-      THISISASSAD
-    </span>
+      draggable={false}
+    />
   );
 }
 
 function Burger() {
   return (
     <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden>
-      <path d="M2 2H20" stroke="#0e0e0c" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M2 7H20" stroke="#0e0e0c" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M2 12H20" stroke="#0e0e0c" strokeWidth="1.6" strokeLinecap="round" />
+      {/* White strokes — the difference blend on the header inverts them
+          per pixel against the content scrolling behind. */}
+      <path d="M2 2H20" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M2 7H20" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M2 12H20" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
